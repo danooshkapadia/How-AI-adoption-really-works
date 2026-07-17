@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The AI Team Sprint — Partner Brief</title>
+<style>
+  :root{
+    --paper:#F4EEE3;
+    --paper-deep:#ECE3D4;
+    --ink:#0E0D0B;
+    --ink-soft:#26241F;
+    --slate:#6B655B;
+    --khaki:#C5AA88;
+    --khaki-deep:#A98C66;
+    --red:#CC0000;
+    --line:rgba(14,13,11,0.22);
+    --line-soft:rgba(14,13,11,0.12);
+    --sans:'Helvetica Neue',Helvetica,Arial,sans-serif;
+    --serif:'Century Schoolbook',Georgia,serif;
+    --mono:ui-monospace,'JetBrains Mono',Menlo,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:var(--paper);}
+  @page{size:letter;margin:0;}
+  .page{
+    width:8.5in;height:11in;
+    margin:0 auto;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    padding:0.45in 0.6in 0.38in;
+    display:flex;flex-direction:column;
+    position:relative;overflow:hidden;
+  }
+
+  /* ---------- masthead ---------- */
+  .masthead{
+    display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:8px;
+  }
+  .masthead .brand{
+    font-family:var(--mono);font-size:8px;letter-spacing:0.22em;
+    text-transform:uppercase;color:var(--ink);
+  }
+  .masthead .meta{
+    font-family:var(--mono);font-size:8px;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--slate);
+  }
+  .masthead .meta b{color:var(--ink);font-weight:600;}
+
+  /* ---------- title block ---------- */
+  .titleblock{
+    display:grid;grid-template-columns:1fr 2.1in;gap:0.3in;
+    padding:11px 0 10px;border-bottom:1px solid var(--line);
+    align-items:end;
+  }
+  h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:31px;line-height:1.04;letter-spacing:-0.01em;
+  }
+  h1 em{font-style:italic;}
+  .titleblock .dek{
+    font-size:10.5px;line-height:1.5;color:var(--ink-soft);
+  }
+  .titleblock .dek .kicker{
+    font-family:var(--mono);font-size:7.5px;letter-spacing:0.2em;
+    text-transform:uppercase;color:var(--red);display:block;margin-bottom:6px;
+  }
+
+  /* ---------- intro ---------- */
+  .intro{
+    padding:9px 0;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:1fr 1fr;gap:0.3in;
+  }
+  .intro p{font-size:10px;line-height:1.55;color:var(--ink-soft);}
+  .intro p b{font-weight:600;color:var(--ink);}
+
+  /* ---------- section label ---------- */
+  .seclabel{
+    font-family:var(--mono);font-size:7.5px;letter-spacing:0.2em;
+    text-transform:uppercase;color:var(--slate);
+    margin:0 0 8px;
+  }
+  .seclabel .no{color:var(--red);margin-right:6px;}
+
+  /* ---------- ladder / where it fits ---------- */
+  .ladder{padding:9px 0 10px;border-bottom:1px solid var(--line-soft);}
+  .rungs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;}
+  .rung{
+    border:1px solid var(--line);
+    padding:8px 9px 9px;min-height:0.72in;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .rung .lvl{font-family:var(--mono);font-size:7px;letter-spacing:0.16em;text-transform:uppercase;color:var(--slate);}
+  .rung h3{font-family:var(--serif);font-weight:400;font-size:13px;margin:3px 0 4px;}
+  .rung p{font-size:8.2px;line-height:1.4;color:var(--slate);}
+  .rung.sprint{background:var(--khaki);border-color:var(--khaki-deep);}
+  .rung.sprint .lvl{color:rgba(14,13,11,0.55);}
+  .rung.sprint p{color:var(--ink-soft);}
+  .bands{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px;}
+  .band{
+    font-family:var(--mono);font-size:7.5px;letter-spacing:0.18em;text-transform:uppercase;
+    text-align:center;padding:4px 0 3px;
+  }
+  .band.sprint{background:var(--ink);color:var(--paper);}
+  .band.build{border:1px solid var(--line);color:var(--ink);}
+  .ladder .note{font-size:9.5px;line-height:1.45;color:var(--ink-soft);margin-top:7px;}
+  .ladder .note b{font-weight:600;}
+
+  /* ---------- two-col zone: fit + pitch ---------- */
+  .zone{
+    display:grid;grid-template-columns:1fr 1fr;gap:0.34in;
+    padding:9px 0 10px;border-bottom:1px solid var(--line-soft);
+  }
+  .fitlist{list-style:none;}
+  .fitlist li{
+    font-size:9.3px;line-height:1.45;color:var(--ink-soft);
+    padding:4px 0 4px 14px;position:relative;
+    border-bottom:1px dotted var(--line-soft);
+  }
+  .fitlist li:last-child{border-bottom:none;}
+  .fitlist li::before{content:'—';position:absolute;left:0;color:var(--khaki-deep);}
+  .fitlist li.not::before{content:'✕';font-size:7.5px;top:6px;color:var(--red);}
+  .fitlist .subhead{
+    font-family:var(--mono);font-size:7px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--slate);padding:7px 0 2px;border-bottom:none;
+  }
+  .fitlist .subhead::before{content:'';}
+  .pitch{
+    background:var(--paper-deep);
+    border-left:2px solid var(--ink);
+    padding:9px 12px;
+  }
+  .pitch p{
+    font-family:var(--serif);font-style:italic;
+    font-size:10.8px;line-height:1.5;color:var(--ink);
+  }
+  .pitch .who{
+    font-family:var(--mono);font-style:normal;font-size:7.5px;
+    letter-spacing:0.16em;text-transform:uppercase;color:var(--slate);
+    margin-top:9px;
+  }
+  .handoff{margin-top:10px;font-size:9.3px;line-height:1.5;color:var(--ink-soft);}
+  .handoff b{font-weight:600;color:var(--ink);}
+
+  /* ---------- measurement strip ---------- */
+  .measure{
+    padding:9px 0 10px;border-bottom:1px solid var(--line-soft);
+    display:grid;grid-template-columns:1.25fr 1fr;gap:0.34in;align-items:center;
+  }
+  .measure .copy p{font-size:9.5px;line-height:1.5;color:var(--ink-soft);}
+  .measure .copy p b{font-weight:600;color:var(--ink);}
+  .scores{display:flex;align-items:baseline;gap:10px;justify-content:flex-end;}
+  .score{text-align:center;}
+  .score .n{font-family:var(--serif);font-size:26px;color:var(--ink);}
+  .score .l{font-family:var(--mono);font-size:6.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--slate);margin-top:2px;}
+  .score.final .n{color:var(--red);}
+  .arrow{font-family:var(--serif);font-size:15px;color:var(--khaki-deep);}
+  .cap{
+    font-family:var(--mono);font-size:6.5px;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--slate);text-align:right;
+  }
+
+  /* ---------- sessions strip ---------- */
+  .sessions{padding:9px 0 10px;border-bottom:1px solid var(--line-soft);}
+  .sessrow{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:6px;}
+  .sess{border-top:2px solid var(--ink);padding-top:6px;}
+  .sess .n{font-family:var(--mono);font-size:7px;letter-spacing:0.16em;color:var(--red);}
+  .sess h4{font-family:var(--serif);font-weight:400;font-size:11px;line-height:1.2;margin:3px 0 3px;}
+  .sess p{font-size:7.8px;line-height:1.4;color:var(--slate);}
+  .sessions .bookend{
+    font-size:8.2px;color:var(--slate);margin-top:5px;line-height:1.45;
+  }
+  .sessions .bookend b{color:var(--ink-soft);font-weight:600;}
+
+  /* ---------- pricing ---------- */
+  .pricing{padding:9px 0 8px;}
+  .tiers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;}
+  .tier{border:1px solid var(--line);padding:7px 9px 8px;}
+  .tier.rec{background:var(--ink);color:var(--paper);border-color:var(--ink);position:relative;}
+  .tier .tag{
+    font-family:var(--mono);font-size:6.5px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--slate);
+  }
+  .tier.rec .tag{color:var(--khaki);}
+  .tier .price{font-family:var(--serif);font-size:20px;margin:3px 0 1px;}
+  .tier h4{font-size:8.6px;font-weight:600;margin-bottom:4px;}
+  .tier p{font-size:8px;line-height:1.42;color:var(--slate);}
+  .tier.rec p{color:rgba(244,238,227,0.75);}
+  .tier .flag{
+    position:absolute;top:-1px;right:-1px;
+    background:var(--red);color:#fff;
+    font-family:var(--mono);font-size:6px;letter-spacing:0.14em;text-transform:uppercase;
+    padding:3px 6px;
+  }
+  .pricing .terms{
+    font-size:8.2px;color:var(--slate);margin-top:5px;line-height:1.45;
+  }
+
+  /* ---------- footer ---------- */
+  .footer{
+    margin-top:auto;
+    border-top:2px solid var(--ink);
+    padding-top:7px;
+    display:flex;justify-content:space-between;align-items:baseline;gap:0.3in;
+  }
+  .footer .motion{font-size:9.3px;line-height:1.45;color:var(--ink-soft);max-width:4.6in;}
+  .footer .motion b{font-weight:600;color:var(--ink);}
+  .footer .contact{
+    text-align:right;font-family:var(--mono);font-size:8px;letter-spacing:0.08em;
+    color:var(--ink);line-height:1.7;white-space:nowrap;
+  }
+  .footer .contact .name{font-family:var(--serif);font-size:11px;letter-spacing:0;}
+  .footer .contact span{color:var(--slate);}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="masthead">
+    <div class="brand">Danoosh Kapadia Consulting</div>
+    <div class="meta">Partner brief · Prepared for <b>Bradley Hubbard</b> · July 2026 · Confidential</div>
+  </div>
+
+  <div class="titleblock">
+    <h1>The AI Team Sprint.</h1>
+    <div class="dek">
+      <span class="kicker">The readiness layer</span>
+      Five weeks. One team. The program that gets a client ready for your build work — with the before-and-after to prove it.
+    </div>
+  </div>
+
+  <div class="intro">
+    <p>A five-session program — one 75-minute session per week — that takes a leadership or cross-functional team from scattered AI experimentation to genuinely working with it: thinking partner, workflows, skill files, and a first working agent each leader builds on their own work.</p>
+    <p><b>Why it exists in your stack:</b> the prospects you turn away aren't lost deals — they're early. The sprint is the front end of your AI Transformation: it moves a team up the first two rungs so they arrive at your build layer ready, funded, and already convinced.</p>
+  </div>
+
+  <div class="ladder">
+    <div class="seclabel"><span class="no">01</span>Where it fits your maturity model</div>
+    <div class="rungs">
+      <div class="rung sprint">
+        <div><div class="lvl">Level 1</div><h3>Thought partner</h3></div>
+        <p>Analysis, decisions, getting unstuck — beyond search and drafting.</p>
+      </div>
+      <div class="rung sprint">
+        <div><div class="lvl">Level 2</div><h3>Assistant</h3></div>
+        <p>Multi-step workflows, skill files, a first working agent.</p>
+      </div>
+      <div class="rung">
+        <div><div class="lvl">Level 3</div><h3>Teammate</h3></div>
+        <p>Automated systems doing the work; people monitoring the machines.</p>
+      </div>
+      <div class="rung">
+        <div><div class="lvl">Level 4</div><h3>System</h3></div>
+        <p>The operation redesigned around AI — your Notion build work.</p>
+      </div>
+    </div>
+    <div class="bands">
+      <div class="band sprint">The AI Team Sprint</div>
+      <div class="band build">Your build layer</div>
+    </div>
+    <p class="note"><b>The handoff is built in.</b> Session five ends with every leader having built their first agent — the natural moment to introduce the build layer. The closing survey asks each participant what they want next. The upsell is already written by the time you arrive.</p>
+  </div>
+
+  <div class="zone">
+    <div>
+      <div class="seclabel"><span class="no">02</span>Who to send</div>
+      <ul class="fitlist">
+        <li>Leadership, executive, or cross-functional teams of six to ten.</li>
+        <li>Prospects who want AI but aren't ready for systems — the ones you currently turn away.</li>
+        <li>Sponsors who need a measurable ROI story to justify the spend.</li>
+        <li class="subhead">Who not to send</li>
+        <li class="not">Solo operators, and teams already fluent — those go straight to your build work.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="seclabel"><span class="no">03</span>The thirty-second pitch</div>
+      <div class="pitch">
+        <p>“Before we build your systems, your team has to be ready to run them. My guy Danoosh runs a five-week sprint that takes a leadership team from dabbling with AI to building with it — measured before and after, so you see exactly how far they moved. When they finish, we build on that foundation.”</p>
+        <div class="who">Then: intro call with Danoosh — no pricing needed on your end</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="measure">
+    <div class="copy">
+      <div class="seclabel"><span class="no">04</span>The proof sponsors buy</div>
+      <p>Every leader is placed on a capability map before session one, pulsed at the midpoint, and reported on at the end. <b>Behavior, not confidence</b> — what each person actually does with AI, not what they say about it. Sponsors get a kickoff, a mid-point check-in, and a final readout with the full report.</p>
+    </div>
+    <div>
+      <div class="scores">
+        <div class="score"><div class="n">2.0</div><div class="l">Baseline</div></div>
+        <div class="arrow">→</div>
+        <div class="score"><div class="n">3.5</div><div class="l">Midpoint</div></div>
+        <div class="arrow">→</div>
+        <div class="score final"><div class="n">5.0</div><div class="l">Final</div></div>
+      </div>
+      <div class="cap" style="margin-top:5px;">Latest cohort · capability level, six-level map</div>
+    </div>
+  </div>
+
+  <div class="sessions">
+    <div class="seclabel"><span class="no">05</span>The five sessions · 75 minutes · one per week · virtual</div>
+    <div class="sessrow">
+      <div class="sess">
+        <div class="n">01</div>
+        <h4>How AI actually thinks</h4>
+        <p>When to reach for which tool, and how to get real thinking instead of generic output.</p>
+      </div>
+      <div class="sess">
+        <div class="n">02</div>
+        <h4>Better decisions, faster</h4>
+        <p>AI as a genuine thinking partner on high-stakes calls, with real data.</p>
+      </div>
+      <div class="sess">
+        <div class="n">03</div>
+        <h4>Communicating with impact</h4>
+        <p>Rough thinking to clear, persuasive writing that lands the first time.</p>
+      </div>
+      <div class="sess">
+        <div class="n">04</div>
+        <h4>Skill files &amp; agents</h4>
+        <p>The building blocks, demystified. What's worth automating and what isn't.</p>
+      </div>
+      <div class="sess">
+        <div class="n">05</div>
+        <h4>Build your first agent</h4>
+        <p>Hands-on. Each leader leaves with a working tool on their own work.</p>
+      </div>
+    </div>
+    <p class="bookend"><b>Bookended:</b> a pre-sprint intake &amp; baseline before session one, and a post-sprint summary with next steps after session five.</p>
+  </div>
+
+  <div class="pricing">
+    <div class="seclabel"><span class="no">06</span>Investment</div>
+    <div class="tiers">
+      <div class="tier">
+        <div class="tag">Program only</div>
+        <div class="price">$10,000</div>
+        <h4>Off-the-shelf curriculum</h4>
+        <p>The five sessions as I run them for any team. No discovery, no tailoring, no measurement.</p>
+      </div>
+      <div class="tier rec">
+        <div class="flag">Most teams</div>
+        <div class="tag">Scoped</div>
+        <div class="price">$13,500</div>
+        <h4>Built for the team, not adapted to it</h4>
+        <p>Two weeks of discovery, a company context file, sessions anchored in their real workflows, sponsor kickoff.</p>
+      </div>
+      <div class="tier">
+        <div class="tag">Full executive</div>
+        <div class="price">$15,000</div>
+        <h4>A visible before &amp; after</h4>
+        <p>Everything in Scoped plus the measurement layer and full sponsor rhythm. Must be chosen upfront.</p>
+      </div>
+    </div>
+    <p class="terms">Payment in three equal installments — signing, midpoint, completion. Scheduling and details live in a simple statement of work. Virtual, no travel; every session recorded and recapped.</p>
+  </div>
+
+  <div class="footer">
+    <p class="motion"><b>The referral motion:</b> when a prospect isn't ready for the build, say the pitch above and make a warm intro by email. I take the discovery call within the week and keep you in the loop at kickoff, midpoint, and readout — so the build conversation is yours when they're ready.</p>
+    <div class="contact">
+      <div class="name">Danoosh Kapadia</div>
+      hello@danooshkapadia.com<br>
+      <span>danooshkapadia.com</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
